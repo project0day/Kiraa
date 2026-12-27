@@ -1040,6 +1040,50 @@ class SIt extends S {
   String get prayerJumua => 'Jumu\'ah';
 
   @override
+  String get calendarTitle => 'Calendario delle preghiere';
+
+  @override
+  String get calendarSubtitle => 'Ogni giorno per un anno';
+
+  @override
+  String get calendarTimes => 'Orari';
+
+  @override
+  String get calendarDates => 'Date importanti';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'tra $days giorni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'Le date dell’Egira seguono il calendario Umm al-Qura e possono differire di un giorno dall’annuncio della tua moschea. Puoi correggerle nella pagina Ramadan.';
+
+  @override
+  String get eventNewYear => 'Capodanno islamico';
+
+  @override
+  String get eventAshura => 'Giorno di Ashura';
+
+  @override
+  String get eventRamadan => 'Inizio del Ramadan';
+
+  @override
+  String get eventEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Giorno di Arafah';
+
+  @override
+  String get eventEidAdha => 'Eid al-Adha';
+
+  @override
   String get ramadanTitle => 'Ramadan';
 
   @override

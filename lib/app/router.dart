@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../core/providers/settings_provider.dart';
 import '../features/home/home_screen.dart';
 import '../features/location/location_setup_screen.dart';
+import '../features/calendar/calendar_screen.dart';
 import '../features/more/azkar_screen.dart';
 import '../features/more/mosques_screen.dart';
 import '../features/more/names_screen.dart';
@@ -93,6 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/downloads', builder: (_, _) => const DownloadsScreen()),
+      GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),
       GoRoute(path: '/ramadan', builder: (_, _) => const RamadanScreen()),
       GoRoute(path: '/tasbih', builder: (_, _) => const TasbihScreen()),
       GoRoute(path: '/names', builder: (_, _) => const NamesScreen()),

@@ -1024,6 +1024,53 @@ class SAr extends S {
   String get prayerJumua => 'الجمعة';
 
   @override
+  String get calendarTitle => 'تقويم الصلوات';
+
+  @override
+  String get calendarSubtitle => 'كل يوم لسنة قادمة';
+
+  @override
+  String get calendarTimes => 'مواقيت الصلاة';
+
+  @override
+  String get calendarDates => 'أيام مهمة';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بعد $days يوم',
+      many: 'بعد $days يومًا',
+      few: 'بعد $days أيام',
+      two: 'بعد يومين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'التواريخ الهجرية حسب تقويم أم القرى، وقد تختلف يومًا عن إعلان مسجدك. يمكنك تصحيحها في صفحة رمضان.';
+
+  @override
+  String get eventNewYear => 'رأس السنة الهجرية';
+
+  @override
+  String get eventAshura => 'يوم عاشوراء';
+
+  @override
+  String get eventRamadan => 'بداية رمضان';
+
+  @override
+  String get eventEidFitr => 'عيد الفطر';
+
+  @override
+  String get eventArafah => 'يوم عرفة';
+
+  @override
+  String get eventEidAdha => 'عيد الأضحى';
+
+  @override
   String get ramadanTitle => 'رمضان';
 
   @override

@@ -121,7 +121,7 @@ class AboutScreen extends StatelessWidget {
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: 'KIRAA',
-                applicationVersion: '1.12.3',
+                applicationVersion: '1.13.0',
                 useRootNavigator: false,
               ),
             ),

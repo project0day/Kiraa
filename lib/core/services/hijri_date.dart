@@ -1,3 +1,17 @@
+/// The days of the Hijri year that the calendar points out.
+enum HijriEvent {
+  newYear(1, 1),
+  ashura(1, 10),
+  ramadan(9, 1),
+  eidFitr(10, 1),
+  arafah(12, 9),
+  eidAdha(12, 10);
+
+  const HijriEvent(this.month, this.day);
+  final int month;
+  final int day;
+}
+
 /// Pure-Dart tabular Islamic (Hijri) calendar conversion.
 ///
 /// Roles in KIRAA:
@@ -82,6 +96,20 @@ class HijriDate {
       if (_epochDay(today) < _epochDay(start) + length) return (year, start, length);
       year++;
     }
+  }
+
+  /// The [HijriEvent]s from [from] to [to], both included, in order.
+  static List<(DateTime, HijriEvent)> events(DateTime from, DateTime to) {
+    final a = DateTime.utc(from.year, from.month, from.day);
+    final b = DateTime.utc(to.year, to.month, to.day);
+    final found = <(DateTime, HijriEvent)>[];
+    for (var year = fromGregorian(a).year; year <= fromGregorian(b).year; year++) {
+      for (final e in HijriEvent.values) {
+        final day = monthOf(year, e.month).$1.add(Duration(days: e.day - 1));
+        if (!day.isBefore(a) && !day.isAfter(b)) found.add((day, e));
+      }
+    }
+    return found;
   }
 
   /// Epoch-day of a local calendar date (exact integer date math).

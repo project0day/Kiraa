@@ -24,6 +24,25 @@ class MoreGrid extends StatelessWidget {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SectionLabel(s.moreTitle),
+      SurfaceCard(
+        onTap: () => context.push('/calendar'),
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+        child: Row(children: [
+          const IconTile(KiraIcons.calendar, size: 42),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.calendarTitle, style: AppStyles.body(context, 15, w: FontWeight.w700)),
+              const SizedBox(height: 2),
+              Text(s.calendarSubtitle, style: AppStyles.muted(context, 12.5)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          KiraIcon(KiraIcons.next,
+              size: 15, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ]),
+      ),
+      const SizedBox(height: 10),
       for (final row in [tiles.sublist(0, 3), tiles.sublist(3)]) ...[
         IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

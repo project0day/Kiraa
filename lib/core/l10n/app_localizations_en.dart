@@ -1037,6 +1037,50 @@ class SEn extends S {
   String get prayerJumua => 'Jumu\'ah';
 
   @override
+  String get calendarTitle => 'Prayer calendar';
+
+  @override
+  String get calendarSubtitle => 'Every day for a year ahead';
+
+  @override
+  String get calendarTimes => 'Prayer times';
+
+  @override
+  String get calendarDates => 'Important dates';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'Hijri dates follow the Umm al-Qura calendar and may differ by a day from the announcement at your mosque. You can correct this on the Ramadan page.';
+
+  @override
+  String get eventNewYear => 'Islamic New Year';
+
+  @override
+  String get eventAshura => 'Day of Ashura';
+
+  @override
+  String get eventRamadan => 'Start of Ramadan';
+
+  @override
+  String get eventEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Day of Arafah';
+
+  @override
+  String get eventEidAdha => 'Eid al-Adha';
+
+  @override
   String get ramadanTitle => 'Ramadan';
 
   @override

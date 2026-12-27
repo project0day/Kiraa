@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../core/constants/app_colors.dart';
@@ -52,7 +53,16 @@ class PrayerDetailsScreen extends ConsumerWidget {
     final tomorrowFajr = prayer.tomorrow.where((e) => e.id == PrayerId.fajr).firstOrNull;
 
     return KiraScaffold(
-      appBar: KiraAppBar(title: s.scheduleTitle),
+      appBar: KiraAppBar(title: s.scheduleTitle, actions: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 11),
+          child: RoundIconButton(
+            icon: KiraIcons.calendar,
+            tooltip: s.calendarTitle,
+            onTap: () => context.push('/calendar'),
+          ),
+        ),
+      ]),
       body: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.l, AppInsets.xxl, context.listBottom),
         child: Column(

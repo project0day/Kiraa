@@ -1036,6 +1036,53 @@ class SRu extends S {
   String get prayerJumua => 'Джума';
 
   @override
+  String get calendarTitle => 'Календарь намазов';
+
+  @override
+  String get calendarSubtitle => 'Каждый день на год вперёд';
+
+  @override
+  String get calendarTimes => 'Время намазов';
+
+  @override
+  String get calendarDates => 'Важные даты';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'через $days дня',
+      many: 'через $days дней',
+      few: 'через $days дня',
+      one: 'через $days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'Даты хиджры — по календарю Умм аль-Кура. В вашей мечети они могут отличаться на день: поправка есть на странице «Рамадан».';
+
+  @override
+  String get eventNewYear => 'Новый год по хиджре';
+
+  @override
+  String get eventAshura => 'День Ашура';
+
+  @override
+  String get eventRamadan => 'Начало Рамадана';
+
+  @override
+  String get eventEidFitr => 'Ид аль-Фитр (Ураза-байрам)';
+
+  @override
+  String get eventArafah => 'День Арафа';
+
+  @override
+  String get eventEidAdha => 'Ид аль-Адха (Курбан-байрам)';
+
+  @override
   String get ramadanTitle => 'Рамадан';
 
   @override

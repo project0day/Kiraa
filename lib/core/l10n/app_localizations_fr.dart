@@ -1043,6 +1043,50 @@ class SFr extends S {
   String get prayerJumua => 'Joumou\'a';
 
   @override
+  String get calendarTitle => 'Calendrier des prières';
+
+  @override
+  String get calendarSubtitle => 'Chaque jour, un an à l’avance';
+
+  @override
+  String get calendarTimes => 'Horaires';
+
+  @override
+  String get calendarDates => 'Dates importantes';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'Les dates de l’hégire suivent le calendrier Umm al-Qura et peuvent différer d’un jour de l’annonce de votre mosquée. La correction se trouve sur la page Ramadan.';
+
+  @override
+  String get eventNewYear => 'Nouvel an de l’hégire';
+
+  @override
+  String get eventAshura => 'Jour d’Achoura';
+
+  @override
+  String get eventRamadan => 'Début du Ramadan';
+
+  @override
+  String get eventEidFitr => 'Aïd al-Fitr';
+
+  @override
+  String get eventArafah => 'Jour d’Arafat';
+
+  @override
+  String get eventEidAdha => 'Aïd al-Adha';
+
+  @override
   String get ramadanTitle => 'Ramadan';
 
   @override

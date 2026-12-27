@@ -26,8 +26,10 @@ import 'package:kira/core/providers/weather_provider.dart';
 import 'package:kira/core/services/prayer_service.dart';
 import 'package:kira/core/services/settings_service.dart';
 import 'package:kira/core/services/weather_service.dart';
+import 'package:kira/features/calendar/calendar_screen.dart';
 import 'package:kira/features/settings/live_widget_preview.dart';
 import 'package:kira/features/settings/photo_frame_screen.dart';
+import 'package:kira/shared/widgets/kira_icon.dart';
 import 'package:kira/shared/widgets/sky_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -375,12 +377,50 @@ void main() {
 
   for (final (size, theme) in [(phone, ThemeMode.dark), (const Size(320, 640), ThemeMode.light)]) {
     for (final r in [
-      '/ramadan', '/tasbih', '/azkar/morning', '/names', '/downloads', '/memorize/112', //
+      '/calendar', '/ramadan', '/tasbih', '/azkar/morning', '/names', '/downloads', '/memorize/112', //
       '/mosques', '/settings/notifications',
     ]) {
       testWidgets('more: $r ${size.width.round()}', (t) => open(t, r,
           theme: theme, size: size, name: 'more${r.replaceAll('/', '-')}-${size.width.round()}'));
     }
+  }
+
+  // The same way each time, one step further.
+  for (final (step, name) in ['next-year', 'dates', 'eid', 'day'].indexed) {
+    testWidgets('calendar: $name', (t) => open(t, '/calendar',
+        theme: step.isEven ? ThemeMode.dark : ThemeMode.light, size: phone,
+        name: 'calendar-$name', during: () async {
+      Future<void> tap(Finder f) async {
+        await t.tap(f);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+      }
+
+      final next = find.byWidgetPredicate((w) => w is KiraIcon && w.asset == KiraIcons.next);
+      for (var i = 0; i < 12; i++) {
+        await tap(next);
+      }
+      // The last month is the same month of the next year.
+      final button = find.ancestor(of: next, matching: find.byType(IconButton));
+      expect(t.widget<IconButton>(button).onPressed, isNull);
+      final s = S.of(t.element(find.byType(CalendarScreen)));
+      if (step >= 1) {
+        await tap(find.text(s.calendarDates));
+        for (final e in [s.eventRamadan, s.eventEidFitr, s.eventEidAdha]) {
+          expect(find.text(e), findsWidgets);
+        }
+      }
+      if (step >= 2) {
+        await tap(find.text(s.eventEidFitr).first);
+        expect(find.textContaining(s.eventEidFitr), findsOneWidget);
+      }
+      if (step >= 3) {
+        await t.drag(find.byType(SingleChildScrollView).last, const Offset(0, 900));
+        await t.pump(const Duration(milliseconds: 500));
+        await tap(find.text('1').first);
+        expect(find.text(s.prayerMaghrib), findsNWidgets(2));
+      }
+    }));
   }
 
   testWidgets('shooting star', (t) => open(t, '/', theme: ThemeMode.dark, size: phone,

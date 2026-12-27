@@ -25,6 +25,7 @@
 | **Qibla** | Compass and map with the direction to the Kaaba |
 | **Quran** | All 114 surahs with translation and transcription, three reciters, offline downloads, sleep timer |
 | **Memorizing** | Repeats each verse with a pause to say it aloud |
+| **Prayer calendar** | The times of every day for a year ahead, with Hijri dates, Ramadan and both Eids |
 | **Ramadan** | Countdown to suhoor and iftar, fasting calendar |
 | **Every day** | Tasbih, azkar, the 99 names of Allah, mosques nearby |
 | **Widgets** | 25 home screen widgets, many with a countdown to the second |
@@ -64,7 +65,7 @@ flutter pub get
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.3` also publishes it as a release.
+Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.13.0` also publishes it as a release.
 
 <details>
 <summary>Signing releases with your own key</summary>

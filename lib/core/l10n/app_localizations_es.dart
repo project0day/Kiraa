@@ -1041,6 +1041,50 @@ class SEs extends S {
   String get prayerJumua => 'Yumu\'ah';
 
   @override
+  String get calendarTitle => 'Calendario de oraciones';
+
+  @override
+  String get calendarSubtitle => 'Cada día, con un año de antelación';
+
+  @override
+  String get calendarTimes => 'Horarios';
+
+  @override
+  String get calendarDates => 'Fechas importantes';
+
+  @override
+  String calendarIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'en $days días',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get calendarNote =>
+      'Las fechas de la hégira siguen el calendario Umm al-Qura y pueden variar un día respecto al anuncio de tu mezquita. Puedes corregirlo en la página de Ramadán.';
+
+  @override
+  String get eventNewYear => 'Año nuevo islámico';
+
+  @override
+  String get eventAshura => 'Día de Ashura';
+
+  @override
+  String get eventRamadan => 'Comienzo de Ramadán';
+
+  @override
+  String get eventEidFitr => 'Eid al-Fitr';
+
+  @override
+  String get eventArafah => 'Día de Arafah';
+
+  @override
+  String get eventEidAdha => 'Eid al-Adha';
+
+  @override
   String get ramadanTitle => 'Ramadán';
 
   @override

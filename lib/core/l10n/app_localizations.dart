@@ -2031,6 +2031,78 @@ abstract class S {
   /// **'Jumu\'ah'**
   String get prayerJumua;
 
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day for a year ahead'**
+  String get calendarSubtitle;
+
+  /// No description provided for @calendarTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get calendarTimes;
+
+  /// No description provided for @calendarDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Important dates'**
+  String get calendarDates;
+
+  /// No description provided for @calendarIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, other{in {days} days}}'**
+  String calendarIn(int days);
+
+  /// No description provided for @calendarNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri dates follow the Umm al-Qura calendar and may differ by a day from the announcement at your mosque. You can correct this on the Ramadan page.'**
+  String get calendarNote;
+
+  /// No description provided for @eventNewYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic New Year'**
+  String get eventNewYear;
+
+  /// No description provided for @eventAshura.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Ashura'**
+  String get eventAshura;
+
+  /// No description provided for @eventRamadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of Ramadan'**
+  String get eventRamadan;
+
+  /// No description provided for @eventEidFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Fitr'**
+  String get eventEidFitr;
+
+  /// No description provided for @eventArafah.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of Arafah'**
+  String get eventArafah;
+
+  /// No description provided for @eventEidAdha.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid al-Adha'**
+  String get eventEidAdha;
+
   /// No description provided for @ramadanTitle.
   ///
   /// In en, this message translates to:
