@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/project0day/kiraa?color=D9B77A)](https://github.com/project0day/kiraa/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-0D332F)](LICENSE)
 
-[**Download the APK**](https://github.com/project0day/kiraa/releases/latest) · [Русский](README.ru.md)
+[**Download the APK**](https://github.com/project0day/kiraa/releases/latest)
 
 </div>
 

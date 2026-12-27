@@ -114,7 +114,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'kira.settings.v1': jsonEncode(look.copyWith(
         onboarded: route != '/onboarding',
-        localeCode: 'ru',
+        localeCode: Platform.environment['KIRAA_LANG'] ?? 'ru',
         themeMode: theme,
         location: setup ? location : null,
       ).toJson()),
@@ -318,7 +318,7 @@ void main() {
           sharedPrefsProvider.overrideWithValue(prefs),
           prayerServiceProvider.overrideWithValue(_StoppedClock(at)),
         ]);
-        for (final look in lang == 'ru' ? LiveLook.values : [LiveLook.dark]) {
+        for (final look in lang == (Platform.environment['KIRAA_LANG'] ?? 'ru') ? LiveLook.values : [LiveLook.dark]) {
           final key = GlobalKey();
           Future<void> show(LiveFamily f) async {
             await t.pumpWidget(UncontrolledProviderScope(
