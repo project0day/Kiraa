@@ -26,8 +26,8 @@ class AdjustScreen extends ConsumerWidget {
     return KiraScaffold(
       appBar: KiraAppBar(title: s.adjustLabel),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-            AppInsets.xl, AppInsets.m, AppInsets.xl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(
+            AppInsets.xl, AppInsets.m, AppInsets.xl, context.listBottom),
         children: [
           Text(s.adjustDesc,
               textAlign: TextAlign.center, style: AppStyles.muted(context, 14, h: 1.5)),

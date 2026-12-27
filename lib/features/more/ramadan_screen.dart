@@ -51,8 +51,8 @@ class RamadanScreen extends ConsumerWidget {
       body: loc == null
           ? Center(child: Text(s.errorCalcBody, style: AppStyles.muted(context, 14)))
           : ListView(
-              padding: const EdgeInsets.fromLTRB(
-                  AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+              padding: EdgeInsets.fromLTRB(
+                  AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
               children: [
                 OrnateFrame(
                   padding: const EdgeInsets.fromLTRB(22, 28, 22, 26),

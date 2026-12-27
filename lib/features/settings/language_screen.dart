@@ -34,7 +34,7 @@ class LanguageScreen extends ConsumerWidget {
         groupValue: current,
         onChanged: (v) => ref.read(settingsProvider.notifier).setLocale(v!),
         child: ListView(
-        padding: const EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
         children: [
           for (final (code, name, flag) in options)
             Padding(

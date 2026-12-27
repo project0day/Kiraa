@@ -178,8 +178,8 @@ class _MosquesScreenState extends ConsumerState<MosquesScreen> {
               onRetry: () => ref.invalidate(mosquesProvider),
             ),
             data: (list) => ListView(
-              padding: const EdgeInsets.fromLTRB(
-                  AppInsets.l, AppInsets.l, AppInsets.l, AppInsets.xxxl),
+              padding: EdgeInsets.fromLTRB(
+                  AppInsets.l, AppInsets.l, AppInsets.l, context.listBottom),
               children: [
                 if (list.isEmpty)
                   Padding(

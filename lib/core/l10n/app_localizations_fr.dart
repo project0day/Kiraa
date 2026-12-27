@@ -513,6 +513,32 @@ class SFr extends S {
   String get versionLabel => 'Version';
 
   @override
+  String get supportTitle => 'Soutenir le projet';
+
+  @override
+  String get supportBody =>
+      'KIRAA est gratuite et sans publicité. Si elle vous plaît, vous pouvez offrir un café à l’auteur sur Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'Cryptomonnaie';
+
+  @override
+  String get cryptoHint => 'Touchez une adresse pour la copier.';
+
+  @override
+  String get copy => 'Copier';
+
+  @override
+  String get copied => 'Copié';
+
+  @override
+  String get gramComment => 'Commentaire pour Gram';
+
+  @override
+  String get gramCommentHint =>
+      'Ajoutez ce commentaire au transfert Gram, sinon il pourrait ne pas arriver.';
+
+  @override
   String get licensesLabel => 'Licences open source';
 
   @override

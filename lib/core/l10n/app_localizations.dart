@@ -1047,6 +1047,54 @@ abstract class S {
   /// **'Version'**
   String get versionLabel;
 
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the project'**
+  String get supportTitle;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'KIRAA is free, with no ads. If you like it, you can treat the author to a coffee on Ko-fi.'**
+  String get supportBody;
+
+  /// No description provided for @cryptoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cryptocurrency'**
+  String get cryptoTitle;
+
+  /// No description provided for @cryptoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an address to copy it.'**
+  String get cryptoHint;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @gramComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment for Gram'**
+  String get gramComment;
+
+  /// No description provided for @gramCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this comment to a Gram transfer, or it may not arrive.'**
+  String get gramCommentHint;
+
   /// No description provided for @licensesLabel.
   ///
   /// In en, this message translates to:

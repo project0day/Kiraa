@@ -504,6 +504,32 @@ class SAr extends S {
   String get versionLabel => 'الإصدار';
 
   @override
+  String get supportTitle => 'ادعم المشروع';
+
+  @override
+  String get supportBody =>
+      'تطبيق KIRAA مجاني وبلا إعلانات. إن أعجبك، يمكنك دعوة المطوّر إلى فنجان قهوة عبر Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'العملات الرقمية';
+
+  @override
+  String get cryptoHint => 'اضغط على العنوان لنسخه.';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String get gramComment => 'تعليق تحويل Gram';
+
+  @override
+  String get gramCommentHint =>
+      'أضف هذا التعليق عند تحويل Gram، وإلا فقد لا يصل.';
+
+  @override
   String get licensesLabel => 'تراخيص المصادر المفتوحة';
 
   @override

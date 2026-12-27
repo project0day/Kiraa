@@ -103,7 +103,7 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
         ),
       ]),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(0, AppInsets.m, 0, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(0, AppInsets.m, 0, context.listBottom),
         children: [
           SizedBox(
             height: 42,

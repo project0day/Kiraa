@@ -7,6 +7,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../shared/widgets/kira_icon.dart';
 import '../../shared/widgets/kira_widgets.dart';
 import '../../shared/widgets/ornaments.dart';
+import 'support_cards.dart';
 
 /// About: honest description, version, data sources, OSS licenses.
 class AboutScreen extends StatelessWidget {
@@ -30,7 +31,7 @@ class AboutScreen extends StatelessWidget {
     return KiraScaffold(
       appBar: KiraAppBar(title: s.aboutTitle),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
         children: [
           const SizedBox(height: AppInsets.l),
           const Center(child: Basmala(width: 230)),
@@ -59,6 +60,8 @@ class AboutScreen extends StatelessWidget {
               style: AppStyles.body(context, 13, h: 1.7),
             ),
           ),
+          const SizedBox(height: AppInsets.l),
+          const SupportCards(),
           const SizedBox(height: AppInsets.xl),
           SectionLabel(s.versionLabel),
           SurfaceCard(
@@ -118,7 +121,7 @@ class AboutScreen extends StatelessWidget {
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: 'KIRAA',
-                applicationVersion: '1.12.2',
+                applicationVersion: '1.12.3',
                 useRootNavigator: false,
               ),
             ),

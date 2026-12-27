@@ -26,11 +26,11 @@ class SettingsScreen extends ConsumerWidget {
     return KiraScaffold(
       appBar: KiraAppBar(title: s.settingsTitle),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
+        padding: EdgeInsets.fromLTRB(
           AppInsets.xxl,
           AppInsets.m,
           AppInsets.xxl,
-          AppInsets.xxxl,
+          context.listBottom,
         ),
         children: [
           // ── 1. Général (langue, apparence, widgets) ─────────────────

@@ -512,6 +512,32 @@ class SIt extends S {
   String get versionLabel => 'Versione';
 
   @override
+  String get supportTitle => 'Sostieni il progetto';
+
+  @override
+  String get supportBody =>
+      'KIRAA è gratuita e senza pubblicità. Se ti piace, puoi offrire un caffè all’autore su Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'Criptovalute';
+
+  @override
+  String get cryptoHint => 'Tocca un indirizzo per copiarlo.';
+
+  @override
+  String get copy => 'Copia';
+
+  @override
+  String get copied => 'Copiato';
+
+  @override
+  String get gramComment => 'Commento per Gram';
+
+  @override
+  String get gramCommentHint =>
+      'Aggiungi questo commento al trasferimento Gram, altrimenti potrebbe non arrivare.';
+
+  @override
   String get licensesLabel => 'Licenze open source';
 
   @override

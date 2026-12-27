@@ -9,6 +9,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kira/features/settings/support_cards.dart';
+import 'package:kira/shared/widgets/kira_widgets.dart';
 import 'package:kira/app/app.dart';
 import 'package:kira/app/router.dart';
 import 'package:kira/core/constants/assets.dart';
@@ -469,6 +471,26 @@ void main() {
     'onboarding': '/onboarding',
     'location': '/location-setup',
   };
+
+  for (final size in const [Size(393, 852), Size(320, 640)]) {
+    testWidgets('about · wallets ${size.width.toInt()}', (t) => open(t, '/settings/about',
+        theme: ThemeMode.dark, size: size, name: 'about-wallets-${size.width.toInt()}', during: () async {
+      final tile = find.text('ETH · BTC · Gram');
+      await t.ensureVisible(tile);
+      await t.pump();
+      await t.tap(tile);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text(SupportLinks.gramComment), findsOneWidget);
+    }));
+  }
+
+  testWidgets('about · the last row ends above the navigation bar', (t) => open(t, '/settings/about',
+      theme: ThemeMode.dark, size: const Size(393, 852), name: 'about-end', scroll: 5000, check: () {
+    final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
+    final bar = t.view.padding.bottom / t.view.devicePixelRatio;
+    expect(t.getBottomLeft(find.byType(SurfaceCard).last).dy, lessThan(screen - bar));
+  }));
 
   for (final MapEntry(key: name, value: route) in routes.entries) {
     testWidgets('$name · dark', (t) =>

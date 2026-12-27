@@ -35,6 +35,12 @@ class PageBackdrop extends StatelessWidget {
   }
 }
 
+/// Space under the last item of a scrolling page: the page runs behind the
+/// transparent system navigation bar, so its height is added.
+extension ListBottom on BuildContext {
+  double get listBottom => AppInsets.xxxl + MediaQuery.paddingOf(this).bottom;
+}
+
 /// Standard KIRAA scaffold: one continuous themed background behind the
 /// status bar, the transparent app bar and the body.
 ///

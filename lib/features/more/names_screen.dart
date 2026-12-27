@@ -25,8 +25,8 @@ class NamesScreen extends ConsumerWidget {
       body: names.isEmpty
           ? null
           : ListView.builder(
-              padding: const EdgeInsets.fromLTRB(
-                  AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+              padding: EdgeInsets.fromLTRB(
+                  AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
               itemCount: names.length + 1,
               itemBuilder: (context, i) {
                 if (i == 0) {

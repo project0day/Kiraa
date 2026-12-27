@@ -33,8 +33,8 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     return KiraScaffold(
       appBar: KiraAppBar(title: s.downloadsTitle),
       body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(
-            AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(
+            AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
         itemCount: surahs.length + 1,
         itemBuilder: (context, i) {
           if (i == 0) {

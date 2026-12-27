@@ -514,6 +514,32 @@ class SEs extends S {
   String get versionLabel => 'Versión';
 
   @override
+  String get supportTitle => 'Apoyar el proyecto';
+
+  @override
+  String get supportBody =>
+      'KIRAA es gratuita y sin anuncios. Si te gusta, puedes invitar al autor a un café en Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'Criptomonedas';
+
+  @override
+  String get cryptoHint => 'Toca una dirección para copiarla.';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get copied => 'Copiado';
+
+  @override
+  String get gramComment => 'Comentario para Gram';
+
+  @override
+  String get gramCommentHint =>
+      'Añade este comentario a la transferencia de Gram; si no, podría no llegar.';
+
+  @override
   String get licensesLabel => 'Licencias de código abierto';
 
   @override

@@ -9,6 +9,7 @@
 [![Build APK](https://github.com/project0day/kiraa/actions/workflows/build.yml/badge.svg)](https://github.com/project0day/kiraa/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/project0day/kiraa?color=D9B77A)](https://github.com/project0day/kiraa/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-0D332F)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/project0day)
 
 [**Download the APK**](https://github.com/project0day/kiraa/releases/latest)
 
@@ -63,7 +64,7 @@ flutter pub get
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.2` also publishes it as a release.
+Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.3` also publishes it as a release.
 
 <details>
 <summary>Signing releases with your own key</summary>
@@ -71,6 +72,20 @@ Every push to `main` builds an APK in [Actions](https://github.com/project0day/k
 Without a key the APK is signed with a temporary one, and Android refuses to install one such build over another. Releases therefore require a key. Add these repository secrets: `KEYSTORE_BASE64` (the keystore file in base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
 </details>
+
+## Support
+
+KIRAA is free and has no ads. If you like it, you can buy me a coffee:
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Support_me_on_Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/project0day)
+
+Or send crypto:
+
+| Coin | Address |
+|---|---|
+| Ethereum (ETH) | `0xfFf9ADb3C3043B1ACdbA7A03390d3d290466698f` |
+| Bitcoin (BTC) | `bc1qlp2l088jrcj9k970ngrdst2y6ep7st3pqydnt7` |
+| Gram (TON) | `UQAvfvh141q7M2ZmPE6YCmTFQW6pdoUXVTGrM2YBpt4iqOBF`<br>Comment, required: `126120282` |
 
 ## Credits
 

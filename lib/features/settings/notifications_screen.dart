@@ -167,8 +167,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen>
     return KiraScaffold(
       appBar: KiraAppBar(title: s.notificationsTitle),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-            AppInsets.xxl, AppInsets.m, AppInsets.xxl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(
+            AppInsets.xxl, AppInsets.m, AppInsets.xxl, context.listBottom),
         children: [
           // ── 1. Autorisations système ───────────────────────────────
           SectionLabel(s.notifSectionPermissions),

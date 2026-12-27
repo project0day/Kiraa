@@ -92,8 +92,8 @@ class _AzkarScreenState extends ConsumerState<AzkarScreen> {
         Expanded(
           child: ListView(
             controller: _scroll,
-            padding: const EdgeInsets.fromLTRB(
-                AppInsets.xxl, AppInsets.l, AppInsets.xxl, AppInsets.xxxl),
+            padding: EdgeInsets.fromLTRB(
+                AppInsets.xxl, AppInsets.l, AppInsets.xxl, context.listBottom),
             children: [
               for (final (i, step) in steps.indexed)
                 Padding(

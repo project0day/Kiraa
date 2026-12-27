@@ -54,7 +54,7 @@ class PrayerDetailsScreen extends ConsumerWidget {
     return KiraScaffold(
       appBar: KiraAppBar(title: s.scheduleTitle),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.l, AppInsets.xxl, AppInsets.xxxl),
+        padding: EdgeInsets.fromLTRB(AppInsets.xxl, AppInsets.l, AppInsets.xxl, context.listBottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

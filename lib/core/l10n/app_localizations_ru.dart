@@ -511,6 +511,32 @@ class SRu extends S {
   String get versionLabel => 'Версия';
 
   @override
+  String get supportTitle => 'Поддержать проект';
+
+  @override
+  String get supportBody =>
+      'KIRAA бесплатна и без рекламы. Если приложение нравится, можно угостить автора кофе на Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'Криптовалюта';
+
+  @override
+  String get cryptoHint => 'Нажмите на адрес, чтобы скопировать.';
+
+  @override
+  String get copy => 'Скопировать';
+
+  @override
+  String get copied => 'Скопировано';
+
+  @override
+  String get gramComment => 'Комментарий для Gram';
+
+  @override
+  String get gramCommentHint =>
+      'Укажите этот комментарий при переводе Gram, иначе он может не дойти.';
+
+  @override
   String get licensesLabel => 'Лицензии open source';
 
   @override

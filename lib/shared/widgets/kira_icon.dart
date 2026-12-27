@@ -19,6 +19,9 @@ class KiraIcons {
   static const String city = 'assets/icons/buildings-duotone.svg';
   static const String clock = 'assets/icons/clock-duotone.svg';
   static const String cloudOff = 'assets/icons/cloud-slash-duotone.svg';
+  static const String coffee = 'assets/icons/coffee-duotone.svg';
+  static const String copy = 'assets/icons/copy-duotone.svg';
+  static const String wallet = 'assets/icons/wallet-duotone.svg';
   static const String compass = 'assets/icons/compass-duotone.svg';
   static const String countdown = 'assets/icons/clock-countdown-duotone.svg';
   static const String crosshair = 'assets/icons/crosshair-duotone.svg';

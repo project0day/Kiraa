@@ -511,6 +511,32 @@ class SEn extends S {
   String get versionLabel => 'Version';
 
   @override
+  String get supportTitle => 'Support the project';
+
+  @override
+  String get supportBody =>
+      'KIRAA is free, with no ads. If you like it, you can treat the author to a coffee on Ko-fi.';
+
+  @override
+  String get cryptoTitle => 'Cryptocurrency';
+
+  @override
+  String get cryptoHint => 'Tap an address to copy it.';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get gramComment => 'Comment for Gram';
+
+  @override
+  String get gramCommentHint =>
+      'Add this comment to a Gram transfer, or it may not arrive.';
+
+  @override
   String get licensesLabel => 'Open source licenses';
 
   @override
