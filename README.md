@@ -63,7 +63,7 @@ flutter pub get
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.0` also publishes it as a release.
+Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.1` also publishes it as a release.
 
 <details>
 <summary>Signing releases with your own key</summary>
