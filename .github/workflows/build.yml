@@ -55,6 +55,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              echo "::error::A release needs the signing secrets, otherwise it could not be updated."
+              exit 1
+            fi
             echo "::warning::No signing secrets: the APK is signed with a temporary debug key."
             exit 0
           fi

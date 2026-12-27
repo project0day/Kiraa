@@ -68,7 +68,7 @@ Every push to `main` builds an APK in [Actions](https://github.com/project0day/k
 <details>
 <summary>Signing releases with your own key</summary>
 
-Without a key the APK is signed with a temporary one, and Android refuses to install one such build over another. To keep updates working, add these repository secrets: `KEYSTORE_BASE64` (the keystore file in base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
+Without a key the APK is signed with a temporary one, and Android refuses to install one such build over another. Releases therefore require a key. Add these repository secrets: `KEYSTORE_BASE64` (the keystore file in base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
 </details>
 

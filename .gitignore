@@ -53,3 +53,6 @@ android/build/
 /file_*.png
 *.sha1
 /android/local.properties
+
+# The signing key never leaves the computer
+/signing/
