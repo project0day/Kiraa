@@ -28,7 +28,7 @@
 | **Every day** | Tasbih, azkar, the 99 names of Allah, mosques nearby |
 | **Widgets** | 25 home screen widgets, many with a countdown to the second |
 
-The app speaks English, French, Russian and Spanish.
+The app speaks Arabic (with a right-to-left layout), English, French, Italian, Russian and Spanish.
 
 ## Screens
 
@@ -63,7 +63,7 @@ flutter pub get
 flutter build apk --release --target-platform android-arm,android-arm64
 ```
 
-Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.11.0` also publishes it as a release.
+Every push to `main` builds an APK in [Actions](https://github.com/project0day/kiraa/actions). A tag such as `v1.12.0` also publishes it as a release.
 
 <details>
 <summary>Signing releases with your own key</summary>

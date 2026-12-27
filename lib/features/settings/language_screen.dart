@@ -24,6 +24,8 @@ class LanguageScreen extends ConsumerWidget {
       ('en', 'English', '🇬🇧'),
       ('ru', 'Русский', '🇷🇺'),
       ('es', 'Español', '🇪🇸'),
+      ('it', 'Italiano', '🇮🇹'),
+      ('ar', 'العربية', '🕌'),
     ];
 
     return KiraScaffold(

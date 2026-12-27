@@ -118,7 +118,7 @@ class _LiveWidgetPreviewState extends ConsumerState<LiveWidgetPreview> {
 
     TextStyle t(double size, Color c, [FontWeight w = FontWeight.w400]) =>
         AppStyles.body(context, size, w: w, color: c)
-            .copyWith(height: 1.2, fontFeatures: const [FontFeature.tabularFigures()]);
+            .copyWith(height: 1.2, fontFeatures: const [FontFeature.tabularFigures()], fontFamilyFallback: const ['Amiri']);
     Widget fit(Widget child, [Alignment at = Alignment.center]) =>
         FittedBox(fit: BoxFit.scaleDown, alignment: at, child: child);
     Widget txt(String text, double size, Color c, [FontWeight w = FontWeight.w400]) =>
@@ -438,7 +438,11 @@ class _LiveWidgetPreviewState extends ConsumerState<LiveWidgetPreview> {
       ),
     );
     return MediaQuery.withNoTextScaling(
-      child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: card)),
+      // Android never mirrors the widgets of this app.
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: card)),
+      ),
     );
   }
 

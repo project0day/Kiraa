@@ -56,7 +56,8 @@ final ayahTextsProvider = FutureProvider<AyahTexts>((ref) async {
   final script = ref.watch(quranLocaleProvider) == 'ru' ? 'cyrillic' : 'latin';
   final lang = ref.watch(translationLangProvider);
   final a = translit ? ref.watch(_ayahFileProvider('translit_$script').future) : null;
-  final b = translation ? ref.watch(_ayahFileProvider('ayah_$lang').future) : null;
+  // The Arabic text is not translated into Arabic.
+  final b = translation && lang != 'ar' ? ref.watch(_ayahFileProvider('ayah_$lang').future) : null;
   final starts = <int>[];
   var n = 0;
   for (final s in await ref.watch(surahsProvider.future)) {

@@ -92,7 +92,7 @@ class _AdhanSectionState extends ConsumerState<AdhanSection> {
                 RadioListTile<AdhanVoice>(
                   value: v,
                   dense: true,
-                  contentPadding: const EdgeInsets.only(left: AppInsets.m, right: 4),
+                  contentPadding: const EdgeInsetsDirectional.only(start: AppInsets.m, end: 4),
                   title: Text(
                       switch (v) {
                         AdhanVoice.medina => s.adhanMedina,

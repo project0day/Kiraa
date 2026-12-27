@@ -49,7 +49,9 @@ class AyahText extends ConsumerWidget {
 
     final lines = [
       // Never an empty verse: the Arabic stands in when a text fails to load.
-      if (show.$1 || (texts?.hasError ?? false))
+      if (show.$1 ||
+          (texts?.hasError ?? false) ||
+          (texts?.hasValue ?? false) && !(show.$2 && translit != null) && translation == null)
         Text(
           '${surah.verses[verse - 1]}$verseMark',
           textDirection: TextDirection.rtl,
@@ -98,7 +100,13 @@ Future<void> showAyahDisplaySheet(BuildContext context) => showModalBottomSheet<
 class _AyahDisplaySheet extends ConsumerWidget {
   const _AyahDisplaySheet();
 
-  static const _languages = {'ru': 'Русский', 'en': 'English', 'fr': 'Français', 'es': 'Español'};
+  static const _languages = {
+    'ru': 'Русский',
+    'en': 'English',
+    'fr': 'Français',
+    'es': 'Español',
+    'it': 'Italiano',
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

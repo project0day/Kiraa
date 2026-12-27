@@ -142,7 +142,7 @@ class _AzkarScreenState extends ConsumerState<AzkarScreen> {
                     surah: surahs[verses.$1 - 1], verse: v, size: 24, centered: true),
               ),
             Text(
-                '${surahs[verses.$1 - 1].nameTranslit} · ${verses.$1}:${verses.$2}'
+                '${surahs[verses.$1 - 1].title(S.of(context).localeName)} · ${verses.$1}:${verses.$2}'
                 '${verses.$3 > verses.$2 ? '–${verses.$3}' : ''}',
                 textAlign: TextAlign.center,
                 style: AppStyles.muted(context, 11.5)),

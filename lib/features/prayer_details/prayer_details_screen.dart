@@ -243,7 +243,7 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             flex: 3,
             child: Text(value,
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.end,
                 style: AppStyles.body(context, 13, w: FontWeight.w600)),
           ),
         ],

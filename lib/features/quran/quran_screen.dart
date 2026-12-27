@@ -69,7 +69,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                       const SizedBox(width: AppInsets.m),
                       Expanded(
                         child: Text(
-                          '${last.nameTranslit} · ${s.verseLabel(settings.lastVerse)}',
+                          '${last.title(s.localeName)} · ${s.verseLabel(settings.lastVerse)}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppStyles.body(context, 14.5, w: FontWeight.w600),
@@ -100,6 +100,7 @@ class _QuranScreenState extends ConsumerState<QuranScreen> {
                     : list
                         .where((su) =>
                             su.nameTranslit.toLowerCase().contains(q) ||
+                            su.title('ar').contains(q) ||
                             su.nameAr.contains(_query.trim()) ||
                             su.number.toString() == q)
                         .toList();
@@ -148,13 +149,15 @@ class _SurahTile extends ConsumerWidget {
         ),
       ),
       title: Text(
-        surah.nameTranslit,
+        surah.title(s.localeName),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppStyles.body(context, 15, w: FontWeight.w600),
       ),
       subtitle: Text(
-        '${surah.meaning(lang)} · ${s.surahVerses(surah.verseCount)}',
+        lang == 'ar'
+            ? s.surahVerses(surah.verseCount)
+            : '${surah.meaning(lang)} · ${s.surahVerses(surah.verseCount)}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppStyles.muted(context, 12.5),

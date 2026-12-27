@@ -199,7 +199,7 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                     ),
                     const SizedBox(height: AppInsets.m),
                     Align(
-                      alignment: Alignment.centerRight,
+                      alignment: AlignmentDirectional.centerEnd,
                       child: TextButton(
                         onPressed: () => openAppSettings(),
                         child: Text(s.locOpenSettings),

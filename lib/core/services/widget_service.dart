@@ -34,6 +34,8 @@ class WidgetService {
   static const Map<String, (String, String)> _untilFormats = {
     'ru': ('через {h} ч {m} мин', 'через {m} мин'),
     'fr': ('dans {h} h {m} min', 'dans {m} min'),
+    'it': ('tra {h} h {m} min', 'tra {m} min'),
+    'ar': ('بعد {h} س {m} د', 'بعد {m} د'),
     'es': ('en {h} h {m} min', 'en {m} min'),
     'en': ('in {h} h {m} min', 'in {m} min'),
   };
@@ -172,7 +174,7 @@ class WidgetService {
         final (sn, vn) = verseOfTheDay(surahs, locNow);
         final su = surahs[sn - 1];
         await HomeWidget.saveWidgetData('wi_quote_text', su.verses[vn - 1]);
-        await HomeWidget.saveWidgetData('wi_quote_ref', '${su.nameTranslit} · $sn:$vn');
+        await HomeWidget.saveWidgetData('wi_quote_ref', '${su.title(lang)} · $sn:$vn');
       } catch (_) {
         // Quran data unavailable (first offline launch) — widget shows
         // whatever it had; retried on the next sync.

@@ -148,6 +148,16 @@ class HijriDate {
             'Джумада аль-уля', 'Джумада ас-сания', 'Раджаб', 'Шаабан',
             'Рамадан', 'Шавваль', 'Зуль-када', 'Зуль-хиджа',
           ],
+        'it' => const [
+            'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
+            'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', 'Shaban',
+            'Ramadan', 'Shawwal', 'Dhu al-Qidah', 'Dhu al-Hijja',
+          ],
+        'ar' => const [
+            'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر',
+            'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان',
+            'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة',
+          ],
         'es' => const [
             'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
             'Yumada al-Awwal', 'Yumada al-Thani', 'Rayab', 'Shabán',
@@ -169,6 +179,14 @@ class HijriDate {
         'ru' => const [
             'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
             'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+          ],
+        'it' => const [
+            'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
+            'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre',
+          ],
+        'ar' => const [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
           ],
         'es' => const [
             'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',

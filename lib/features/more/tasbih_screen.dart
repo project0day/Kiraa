@@ -114,11 +114,11 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                 for (final p in _phrases)
                   if (texts?[p] case final t?)
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: ChoiceChip(
                         showCheckmark: false,
                         selected: p == _phrase,
-                        label: Text(_short(t.sound(lang))),
+                        label: Text(_short(lang == 'ar' ? t.arabic : t.sound(lang))),
                         onSelected: (_) => _change(() {
                           _phrase = p;
                           _restart();

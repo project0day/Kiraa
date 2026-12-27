@@ -295,7 +295,7 @@ class _Preview extends ConsumerWidget {
               app,
               const SizedBox(width: 8),
               Expanded(
-                child: Text('${su.nameTranslit} · $sn:$vn',
+                child: Text('${su.title(s.localeName)} · $sn:$vn',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,

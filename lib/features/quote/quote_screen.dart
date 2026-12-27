@@ -104,7 +104,7 @@ class _QuoteScreenState extends ConsumerState<QuoteScreen> {
                       ),
                       const SizedBox(height: AppInsets.xxl),
                       Text(
-                        '${su.nameTranslit} · ${su.meaning(lang)} · ${s.verseLabel(verseN)}',
+                        '${su.heading(lang)} · ${s.verseLabel(verseN)}',
                         textAlign: TextAlign.center,
                         style: AppStyles.goldOverlay(context, 13.5, w: FontWeight.w600),
                       ),

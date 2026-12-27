@@ -305,7 +305,7 @@ void main() {
   }
 
   // The pictures of the widget picker come from here too.
-  for (final lang in ['ru', 'en', 'fr', 'es']) {
+  for (final lang in ['ru', 'en', 'fr', 'es', 'it', 'ar']) {
     testWidgets('live widgets · $lang', (t) async {
       SharedPreferences.setMockInitialValues({
         'kira.settings.v1': jsonEncode(const SettingsState()

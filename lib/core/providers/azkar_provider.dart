@@ -10,8 +10,11 @@ class DuaText {
 
   String get arabic => _j['ar'] as String;
   String get source => _j['src'] as String? ?? '';
-  String sound(String lang) => (lang == 'ru' ? _j['cy'] : _j['la']) as String;
-  String meaning(String lang) => (_j[lang] ?? _j['en']) as String;
+
+  /// Both are empty for a reader of Arabic, who needs neither.
+  String sound(String lang) =>
+      switch (lang) { 'ar' => '', 'ru' => _j['cy'] as String, _ => _j['la'] as String };
+  String meaning(String lang) => lang == 'ar' ? '' : (_j[lang] ?? _j['en']) as String;
 }
 
 /// A step of the azkar: a dua, or verses of the Quran, said [times] times.
@@ -60,8 +63,9 @@ class DivineName {
   final String cyrillic;
   final Map<String, String> meanings;
 
-  String sound(String lang) => lang == 'ru' ? cyrillic : latin;
-  String meaning(String lang) => meanings[lang] ?? meanings['en']!;
+  /// Both are empty for a reader of Arabic, who needs neither.
+  String sound(String lang) => switch (lang) { 'ar' => '', 'ru' => cyrillic, _ => latin };
+  String meaning(String lang) => lang == 'ar' ? '' : meanings[lang] ?? meanings['en']!;
 }
 
 final namesProvider = FutureProvider<List<DivineName>>((ref) async {
@@ -70,7 +74,7 @@ final namesProvider = FutureProvider<List<DivineName>>((ref) async {
       .where((l) => l.trim().isNotEmpty);
   return [
     for (final p in lines.map((l) => l.split('|')))
-      DivineName(p[0], p[1], p[2], {'en': p[3], 'ru': p[4], 'fr': p[5], 'es': p[6]}),
+      DivineName(p[0], p[1], p[2], {'en': p[3], 'ru': p[4], 'fr': p[5], 'es': p[6], 'it': p[7]}),
   ];
 });
 

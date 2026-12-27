@@ -96,7 +96,7 @@ class AboutScreen extends StatelessWidget {
               'Basmala: Wikimedia Commons (CC0)\n'
               'Weather data: Open-Meteo.com (CC BY 4.0)\n'
               'Translations and Latin transcription: tanzil.net\n'
-              '(Э. Кулиев · Saheeh International · M. Hamidullah · J. Cortés)\n'
+              '(Э. Кулиев · Saheeh International · M. Hamidullah · J. Cortés · H. R. Piccardo)\n'
               'Кириллическая транскрипция: alquran.cloud\n'
               'Moon: NASA/GSFC/Arizona State University\n'
               'Star catalogue: d3-celestial, Olaf Frohn (BSD-3)\n'
@@ -118,7 +118,7 @@ class AboutScreen extends StatelessWidget {
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: 'KIRAA',
-                applicationVersion: '1.11.0',
+                applicationVersion: '1.12.0',
                 useRootNavigator: false,
               ),
             ),

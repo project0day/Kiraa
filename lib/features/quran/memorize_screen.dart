@@ -171,7 +171,7 @@ class _MemorizeScreenState extends ConsumerState<MemorizeScreen> {
                       items: [
                         for (final x in surahs)
                           DropdownMenuItem(
-                              value: x.number, child: Text('${x.number}. ${x.nameTranslit}')),
+                              value: x.number, child: Text('${x.number}. ${x.title(s.localeName)}')),
                       ],
                       onChanged: (v) => change(() {
                         _surah = v ?? _surah;

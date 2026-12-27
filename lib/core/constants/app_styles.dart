@@ -33,7 +33,7 @@ class AppStyles {
   AppStyles._();
 
   static TextStyle display(BuildContext c, double size, {FontWeight w = FontWeight.w700, double? h}) =>
-      TextStyle(fontFamily: AppTheme.displayFont, fontSize: size, fontWeight: w, height: h, color: Theme.of(c).colorScheme.onSurface);
+      TextStyle(fontFamily: AppTheme.displayFont, fontFamilyFallback: const [AppTheme.arabicFont], fontSize: size, fontWeight: w, height: h, color: Theme.of(c).colorScheme.onSurface);
 
   static TextStyle body(BuildContext c, double size, {FontWeight w = FontWeight.w400, double? h, Color? color}) =>
       TextStyle(fontFamily: AppTheme.bodyFont, fontSize: size, fontWeight: w, height: h, color: color ?? Theme.of(c).colorScheme.onSurface);

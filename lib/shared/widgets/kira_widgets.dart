@@ -455,7 +455,8 @@ class SectionLabel extends StatelessWidget {
                   text.toUpperCase(),
                   style: AppStyles.gold(context, 12, w: FontWeight.w700).copyWith(
                     color: gold,
-                    letterSpacing: 1.6,
+                    // Spacing would tear Arabic letters apart.
+                    letterSpacing: Directionality.of(context) == TextDirection.rtl ? 0 : 1.6,
                   ),
                 ),
               ),

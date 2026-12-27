@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -17,6 +18,8 @@ import 'shared/widgets/sky_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The same digits in dates as in the prayer times.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
   LicenseRegistry.addLicense(() async* {
     for (final (name, file) in const [
       ('Phosphor Icons', 'phosphor'),

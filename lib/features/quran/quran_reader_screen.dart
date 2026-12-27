@@ -127,7 +127,7 @@ class _QuranReaderScreenState extends ConsumerState<QuranReaderScreen> {
                   ),
                   const SizedBox(height: AppInsets.s),
                   Text(
-                    '${su.nameTranslit} · ${su.meaning(lang)}',
+                    su.heading(lang),
                     textAlign: TextAlign.center,
                     style: AppStyles.gold(context, 14, w: FontWeight.w600),
                   ),

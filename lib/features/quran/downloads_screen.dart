@@ -96,7 +96,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               leading: SizedBox(
                   width: 30,
                   child: Text('$i', textAlign: TextAlign.center, style: AppStyles.gold(context, 14))),
-              title: Text(su.nameTranslit, style: AppStyles.body(context, 15, w: FontWeight.w600)),
+              title: Text(su.title(s.localeName), style: AppStyles.body(context, 15, w: FontWeight.w600)),
               subtitle: size == null
                   ? null
                   : Text('${(size / 1048576).toStringAsFixed(1)} MB',

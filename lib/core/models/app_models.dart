@@ -210,10 +210,8 @@ class LocationData {
   final bool isAuto;
 
   String labelFor(Locale locale) {
-    final supported = {'en', 'ru', 'es'};
-    if (!supported.contains(locale.languageCode)) return label; // fr & others
     return switch (locale.languageCode) {
-      'en' => labelEn ?? label,
+      'en' || 'it' || 'ar' => labelEn ?? label,
       'ru' => labelRu ?? label,
       'es' => labelEs ?? label,
       _ => label,

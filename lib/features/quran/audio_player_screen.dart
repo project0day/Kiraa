@@ -120,7 +120,7 @@ class _AudioPlayerScreenState extends ConsumerState<AudioPlayerScreen> {
                       GoldCalligraphy(su.nameAr, size: 46),
                       const SizedBox(height: AppInsets.s),
                       Text(
-                        '${su.nameTranslit} · ${su.meaning(lang)}',
+                        su.heading(lang),
                         textAlign: TextAlign.center,
                         style: AppStyles.gold(context, 13, w: FontWeight.w600),
                       ),

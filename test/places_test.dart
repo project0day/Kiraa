@@ -159,7 +159,7 @@ void main() {
       final xml = File('$res/xml/appwidget_live_$key.xml').readAsStringSync();
       expect(xml, contains('@layout/widget_$key"'));
       if (f != LiveFamily.sky) expect(xml, contains('"app.kira.kira.WidgetConfigActivity"'));
-      for (final lang in ['', '-ru', '-fr', '-es']) {
+      for (final lang in ['', '-ru', '-fr', '-es', '-it', '-ar']) {
         expect(File('$res/drawable$lang-nodpi/widget_preview_live_$key.webp').existsSync(), isTrue,
             reason: '$key$lang');
       }

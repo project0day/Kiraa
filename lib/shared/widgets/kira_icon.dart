@@ -110,6 +110,8 @@ class KiraIcon extends StatelessWidget {
           width: s,
           height: s,
           colorFilter: ColorFilter.mode(c, BlendMode.srcIn),
+          // Arrows point the other way in a right-to-left language.
+          matchTextDirection: asset == KiraIcons.next || asset == KiraIcons.back,
           semanticsLabel: semanticLabel,
           excludeFromSemantics: semanticLabel == null,
         ),

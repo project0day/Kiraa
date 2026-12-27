@@ -270,7 +270,7 @@ class _Header extends StatelessWidget {
       children: [
         Expanded(
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             heightFactor: 1,
             child: Material(
               color: _glass,
@@ -685,7 +685,7 @@ class _VerseOfDay extends ConsumerWidget {
                 const OrnamentDivider(width: 150),
                 const SizedBox(height: AppInsets.s),
                 Text(
-                  '${surah.nameTranslit} · ${s.verseLabel(verseN)}',
+                  '${surah.title(s.localeName)} · ${s.verseLabel(verseN)}',
                   style: AppStyles.gold(context, 13),
                 ),
               ],

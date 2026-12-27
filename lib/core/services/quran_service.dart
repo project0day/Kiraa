@@ -14,6 +14,7 @@ class Surah {
     required this.meaningFr,
     required this.meaningRu,
     required this.meaningEs,
+    this.meaningIt = '',
     required this.isMeccan,
     required this.verseCount,
     required this.hasEmbeddedBismillah,
@@ -27,6 +28,7 @@ class Surah {
   final String meaningFr;
   final String meaningRu;
   final String meaningEs;
+  final String meaningIt;
   final bool isMeccan;
   final int verseCount;
 
@@ -36,7 +38,19 @@ class Surah {
 
   final List<String> verses;
 
+  /// The name to read: Arabic letters without the vowels, else Latin ones.
+  String title(String lang) => lang == 'ar'
+      ? nameAr
+          .replaceAll(RegExp('[\u064B-\u0653\u0670\u06D6-\u06ED\u0640]'), '')
+          .replaceAll('\u0671', '\u0627')
+          .replaceFirst(RegExp(r'^سورة\s+'), '')
+      : nameTranslit;
+
+  /// `Al-Faatiha · The Opening`; an Arabic reader needs no meaning.
+  String heading(String lang) => lang == 'ar' ? title(lang) : '${title(lang)} · ${meaning(lang)}';
+
   String meaning(String lang) => switch (lang) {
+        'it' => meaningIt,
         'en' => meaningEn,
         'ru' => meaningRu,
         'es' => meaningEs,
@@ -63,6 +77,7 @@ class QuranService {
         meaningFr: j['fr'] as String,
         meaningRu: j['ru'] as String,
         meaningEs: j['es'] as String,
+        meaningIt: j['it'] as String? ?? '',
         isMeccan: j['type'] == 'meccan',
         verseCount: j['count'] as int,
         hasEmbeddedBismillah: j['b'] == 1,
