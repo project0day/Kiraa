@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:background="@drawable/widget_bg_light"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/wi_app"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="KIRAA"
+        android:textAllCaps="true"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:letterSpacing="0.25"
+        android:textColor="#8F6A2A" />
+
+    <TextView
+        android:id="@+id/wi_city"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/wp_city"
+        android:textSize="11sp"
+        android:textColor="#5C6B73"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/wi_next_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/wp_name_4"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#1B2A33"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/wi_next_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="17:00"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#8F6A2A"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/wi_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/wp_countdown"
+        android:textSize="12sp"
+        android:textColor="#5C6B73"
+        android:maxLines="1" />
+</LinearLayout>

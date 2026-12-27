@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Named only from Dart, so the resource shrinker cannot see their use. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/prayer_chime,@raw/adhan_medina,@raw/adhan_doha,@raw/adhan_azeez,@raw/adhan_fajr,@drawable/ic_stat_kiraa" />

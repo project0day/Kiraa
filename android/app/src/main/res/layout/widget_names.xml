@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="12dp">
+<TextView
+    android:id="@+id/lw_label"
+    android:layout_width="match_parent"
+    android:layout_height="15dp"
+    android:gravity="center"
+    android:maxLines="1"
+    android:textSize="12sp"
+    android:autoSizeTextType="uniform"
+    android:autoSizeMinTextSize="7sp"
+    android:autoSizeMaxTextSize="12sp"
+    android:autoSizeStepGranularity="0.5sp"
+    android:fontFamily="sans-serif-medium"
+    android:fontFeatureSettings="tnum"
+    android:includeFontPadding="false"
+    android:textColor="#A8B6BC" />
+<ImageView
+    android:id="@+id/lw_arabic"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:scaleType="fitCenter"
+    android:importantForAccessibility="no" />
+<TextView
+    android:id="@+id/lw_name"
+    android:layout_width="match_parent"
+    android:layout_height="21dp"
+    android:gravity="center"
+    android:maxLines="1"
+    android:textSize="16sp"
+    android:autoSizeTextType="uniform"
+    android:autoSizeMinTextSize="7sp"
+    android:autoSizeMaxTextSize="16sp"
+    android:autoSizeStepGranularity="0.5sp"
+    android:fontFamily="sans-serif-medium"
+    android:fontFeatureSettings="tnum"
+    android:includeFontPadding="false"
+    android:textColor="#F5F0E6" />
+<TextView
+    android:id="@+id/lw_time"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:maxLines="2"
+    android:ellipsize="end"
+    android:textSize="11sp"
+    android:fontFamily="sans-serif"
+    android:includeFontPadding="false"
+    android:textColor="#A8B6BC" />
+</LinearLayout>

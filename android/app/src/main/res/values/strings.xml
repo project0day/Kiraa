@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_dark">KIRAA Next · Dark</string>
+    <string name="widget_next_light">KIRAA Next · Light</string>
+    <string name="widget_next_gold">KIRAA Next · Gold</string>
+    <string name="widget_schedule_dark">KIRAA Times · Dark</string>
+    <string name="widget_schedule_light">KIRAA Times · Light</string>
+    <string name="widget_schedule_gold">KIRAA Times · Gold</string>
+    <string name="widget_date_dark">KIRAA Date · Dark</string>
+    <string name="widget_date_light">KIRAA Date · Light</string>
+    <string name="widget_date_gold">KIRAA Date · Gold</string>
+    <string name="widget_qibla_dark">KIRAA Qibla · Dark</string>
+    <string name="widget_qibla_light">KIRAA Qibla · Light</string>
+    <string name="widget_qibla_gold">KIRAA Qibla · Gold</string>
+    <string name="widget_quote_dark">KIRAA Verse · Dark</string>
+    <string name="widget_quote_light">KIRAA Verse · Light</string>
+    <string name="widget_quote_gold">KIRAA Verse · Gold</string>
+    <string name="widget_date_desc">Gregorian &amp; Hijri date, always current</string>
+    <string name="widget_qibla_desc">Qibla direction and bearing from your city</string>
+    <string name="widget_quote_desc">Verse of the day from the Quran</string>
+    <string name="widget_config_subtitle">Background transparency</string>
+    <string name="widget_alpha_opaque">Opaque (default)</string>
+    <string name="widget_alpha_semi">Semi-transparent</string>
+    <string name="widget_alpha_trans">Transparent</string>
+    <string name="widget_config_cancel">Cancel</string>
+    <string name="widget_config_ok">Done</string>
+    <string name="wp_verse" translatable="false">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ</string>
+    <string name="widget_next_desc">Next prayer with a live countdown</string>
+    <string name="widget_schedule_desc">All prayer times for today, next one highlighted</string>
+    <string name="wp_city">Paris</string>
+    <string name="wp_countdown">in 1 h 20 min</string>
+    <string name="wp_greg">27 December</string>
+    <string name="wp_hijri">18 Rajab 1448</string>
+    <string name="wp_name_0">Fajr</string>
+    <string name="wp_name_1">Sunrise</string>
+    <string name="wp_name_2">Dhuhr</string>
+    <string name="wp_name_3">Asr</string>
+    <string name="wp_name_4">Maghrib</string>
+    <string name="wp_name_5">Isha</string>
+    <string name="widget_live_count">KIRAA Countdown</string>
+    <string name="widget_live_ring">KIRAA Ring</string>
+    <string name="widget_live_strip">KIRAA Line</string>
+    <string name="widget_live_mini">KIRAA Mini</string>
+    <string name="widget_live_sky">KIRAA Sky</string>
+    <string name="widget_live_day">KIRAA Countdown and day</string>
+    <string name="widget_live_arc">KIRAA Path of the sun</string>
+    <string name="widget_live_five">KIRAA Five prayers</string>
+    <string name="widget_live_ramadan">KIRAA Ramadan</string>
+    <string name="widget_live_names">KIRAA Name of the day</string>
+    <string name="widget_live_desc">Countdown to the next prayer, second by second</string>
+    <string name="widget_theme_title">Colors</string>
+    <string name="widget_theme_dark">Dark</string>
+    <string name="widget_theme_light">Light</string>
+    <string name="widget_theme_gold">Gold</string>
+    <string name="widget_theme_glass">Glass</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/wi_app"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KIRAA"
+            android:textAllCaps="true"
+            android:textStyle="bold"
+            android:textSize="11sp"
+            android:letterSpacing="0.25"
+            android:textColor="#D9B77A" />
+
+        <TextView
+            android:id="@+id/wi_quote_ref"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text=""
+            android:textSize="10sp"
+            android:textColor="#A8B6BC"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="end" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/wi_quote_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text=""
+        android:textSize="15sp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="#F5F0E6"
+        android:maxLines="4"
+        android:ellipsize="end" />
+</LinearLayout>

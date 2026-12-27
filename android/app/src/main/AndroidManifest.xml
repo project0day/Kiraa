@@ -1,0 +1,279 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet: Quran audio streaming + OSM map tiles -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Location: prayer times & Qibla (used only inside the app, never tracked) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Notifications: Android 13+ runtime permission for prayer reminders -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Exact alarms: minute-precise prayer reminders (Android 12+).
+         USE_EXACT_ALARM is granted automatically by the OS (alarm-class
+         app) so reminders fire EXACTLY on Android 13/14/15 out of the
+         box — no special-access trip to system settings needed.
+         SCHEDULE_EXACT_ALARM is kept as the fallback path (Android 12,
+         and users who revoked USE_EXACT_ALARM). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Vibration for the prayer channel (channel-level pattern) -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Battery: lets the user exempt KIRAA from Doze/OEM battery
+         killers (offered in Settings → Notifications → Permissions;
+         mandatory on Xiaomi/Huawei/Samsung for reliable reminders) -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <!-- Wake lock & boot: managed by flutter_local_notifications
+         (restores scheduled reminders after reboot) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <!-- Quran audio goes on in the background with the system player -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+
+    <application
+        android:label="KIRAA"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+        <!-- flutter_local_notifications does NOT declare these itself.
+             Without ScheduledNotificationReceiver the alarms fire into the
+             void and no prayer reminder is ever shown; the boot receiver
+             restores the schedule after a reboot or an app update. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Media player in the notification shade and on the lock screen -->
+        <service
+            android:name="com.ryanheise.audioservice.AudioService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.ryanheise.audioservice.MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget configuration: transparency picker shown by the
+             launcher when a KIRAA widget is added (opaque / semi /
+             transparent, stored per widget instance). -->
+        <activity
+            android:name=".WidgetConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.Dialog"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Widgets with a countdown in seconds (v1.10.0). -->
+        <receiver android:name=".CountWidget" android:exported="true" android:label="@string/widget_live_count">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_count" />
+        </receiver>
+        <receiver android:name=".RingWidget" android:exported="true" android:label="@string/widget_live_ring">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_ring" />
+        </receiver>
+        <receiver android:name=".StripWidget" android:exported="true" android:label="@string/widget_live_strip">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_strip" />
+        </receiver>
+        <receiver android:name=".MiniWidget" android:exported="true" android:label="@string/widget_live_mini">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_mini" />
+        </receiver>
+        <receiver android:name=".SkyWidget" android:exported="true" android:label="@string/widget_live_sky">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_sky" />
+        </receiver>
+        <receiver android:name=".DayWidget" android:exported="true" android:label="@string/widget_live_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_day" />
+        </receiver>
+        <receiver android:name=".ArcWidget" android:exported="true" android:label="@string/widget_live_arc">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_arc" />
+        </receiver>
+        <receiver android:name=".FiveWidget" android:exported="true" android:label="@string/widget_live_five">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_five" />
+        </receiver>
+        <receiver android:name=".RamadanWidget" android:exported="true" android:label="@string/widget_live_ramadan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_ramadan" />
+        </receiver>
+        <receiver android:name=".NamesWidget" android:exported="true" android:label="@string/widget_live_names">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_live_names" />
+        </receiver>
+        <receiver android:name=".WidgetTickReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- KIRAA home-screen widgets (v1.4.0): 5 families × 3 themes.
+             Data is pushed by the Flutter side via home_widget; the
+             system refreshes them every 30 minutes and the countdown,
+             dates and Qibla bearing are recomputed natively. -->
+        <receiver android:name=".NextDarkWidget" android:exported="true" android:label="@string/widget_next_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_next_dark" />
+        </receiver>
+        <receiver android:name=".NextLightWidget" android:exported="true" android:label="@string/widget_next_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_next_light" />
+        </receiver>
+        <receiver android:name=".NextGoldWidget" android:exported="true" android:label="@string/widget_next_gold">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_next_gold" />
+        </receiver>
+        <receiver android:name=".ScheduleDarkWidget" android:exported="true" android:label="@string/widget_schedule_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_schedule_dark" />
+        </receiver>
+        <receiver android:name=".ScheduleLightWidget" android:exported="true" android:label="@string/widget_schedule_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_schedule_light" />
+        </receiver>
+        <receiver android:name=".ScheduleGoldWidget" android:exported="true" android:label="@string/widget_schedule_gold">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_schedule_gold" />
+        </receiver>
+        <receiver android:name=".DateDarkWidget" android:exported="true" android:label="@string/widget_date_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_date_dark" />
+        </receiver>
+        <receiver android:name=".DateLightWidget" android:exported="true" android:label="@string/widget_date_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_date_light" />
+        </receiver>
+        <receiver android:name=".DateGoldWidget" android:exported="true" android:label="@string/widget_date_gold">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_date_gold" />
+        </receiver>
+        <receiver android:name=".QiblaDarkWidget" android:exported="true" android:label="@string/widget_qibla_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_qibla_dark" />
+        </receiver>
+        <receiver android:name=".QiblaLightWidget" android:exported="true" android:label="@string/widget_qibla_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_qibla_light" />
+        </receiver>
+        <receiver android:name=".QiblaGoldWidget" android:exported="true" android:label="@string/widget_qibla_gold">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_qibla_gold" />
+        </receiver>
+        <receiver android:name=".QuoteDarkWidget" android:exported="true" android:label="@string/widget_quote_dark">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_quote_dark" />
+        </receiver>
+        <receiver android:name=".QuoteLightWidget" android:exported="true" android:label="@string/widget_quote_light">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_quote_light" />
+        </receiver>
+        <receiver android:name=".QuoteGoldWidget" android:exported="true" android:label="@string/widget_quote_gold">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_quote_gold" />
+        </receiver>
+    </application>
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Photo picker (Android system picker — no storage permission needed) -->
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT"/>
+            <data android:mimeType="image/*"/>
+        </intent>
+    </queries>
+</manifest>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_quote"
+    android:previewImage="@drawable/widget_preview_quote_dark"
+    android:previewLayout="@layout/widget_preview_quote_dark"
+    android:description="@string/widget_quote_desc"
+    android:resizeMode="horizontal|vertical"
+    android:configure="app.kira.kira.WidgetConfigActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
+    android:widgetCategory="home_screen" />

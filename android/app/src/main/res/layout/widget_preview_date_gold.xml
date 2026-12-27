@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:background="@drawable/widget_bg_gold"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/wi_app"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="KIRAA"
+        android:textAllCaps="true"
+        android:textStyle="bold"
+        android:textSize="11sp"
+        android:letterSpacing="0.25"
+        android:textColor="#D9B77A" />
+
+    <TextView
+        android:id="@+id/wi_date_greg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/wp_greg"
+        android:textSize="21sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#F5F0E6"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/wi_date_hijri"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/wp_hijri"
+        android:textSize="12sp"
+        android:textColor="#D9B77A"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/wi_city"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/wp_city"
+        android:textSize="11sp"
+        android:textColor="#E8CE9A"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>
