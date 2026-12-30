@@ -579,8 +579,9 @@ class SkyPainter extends CustomPainter {
         frame.golden *
         switch (view.weather) {
           SkyWeather.clear || SkyWeather.partly => 1.0,
-          SkyWeather.cloudy => 0.5,
-          _ => 0.15,
+          SkyWeather.cloudy => 0.85,
+          SkyWeather.rain => 0.3,
+          _ => 0.45,
         };
     if (g < 0.02) return;
     final way = frame.sun ?? ((frame.moon ?? 0) < 0.5 ? 1.0 : 0.0);
@@ -656,13 +657,13 @@ class SkyPainter extends CustomPainter {
         Color.lerp(Color.lerp(Color(day), Color(golden), f.golden * 0.85)!, Color(night), f.night)!;
     final grey = view.weather == SkyWeather.cloudy || view.weather == SkyWeather.fog;
     final lit = gloomy
-        ? c(0xFFC3CCD4, 0xFFC9A79C, 0xFF36425C)
+        ? c(0xFFC3CCD4, 0xFFDDA27E, 0xFF36425C)
         : grey
-        ? c(0xFFEDF1F5, 0xFFF3BE98, 0xFF4E5C7E)
-        : c(0xFFFFFFFF, 0xFFFFC493, 0xFF6C7CA3);
+        ? c(0xFFEDF1F5, 0xFFFFB478, 0xFF4E5C7E)
+        : c(0xFFFFFFFF, 0xFFFFBC80, 0xFF6C7CA3);
     final shade = gloomy
         ? c(0xFF6B7886, 0xFF6E5A66, 0xFF0B1220)
-        : c(0xFF9FB3CB, 0xFF8E5C78, 0xFF141F3A);
+        : c(0xFF9FB3CB, 0xFF9A5C62, 0xFF141F3A);
 
     final key = (w, h, view.horizon, view.weather, body, lit, shade);
     if (cache.cloudsKey != key || (t - cache.cloudsAt).abs() > 0.09) {

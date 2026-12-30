@@ -86,20 +86,24 @@ class SkyFrame {
     final dhuhr = day[PrayerId.dhuhr]!, asr = day[PrayerId.asr]!;
     final maghrib = day[PrayerId.maghrib]!, isha = day[PrayerId.isha]!;
 
+    // How long the colors of the sunrise stay.
+    final morning = math.min(83.0, (dhuhr - sunrise) / 2);
+
     const nightKey = (0xFF050B1E, 0xFF0C1B3C, 0xFF22335C, 1.0);
     final keys = <(double, (int, int, int, double))>[
       (-1440, nightKey),
       (fajr - 20, nightKey),
-      (_mix(fajr, sunrise, 0.46), (0xFF152A55, 0xFF5B4F80, 0xFFE09A72, 0.45)),
-      (sunrise, (0xFF3A689D, 0xFFE3A988, 0xFFFFDCA6, 0.05)),
-      (math.min(sunrise + 83, _mix(sunrise, dhuhr, 0.5)),
+      (_mix(fajr, sunrise, 0.46), (0xFF152A55, 0xFF80497A, 0xFFF08648, 0.45)),
+      (sunrise, (0xFF3A5C9C, 0xFFF08A50, 0xFFFFC05E, 0.05)),
+      (sunrise + morning * 0.42, (0xFF3C74B6, 0xFFEFB280, 0xFFFFD890, 0.0)),
+      (sunrise + morning,
           (0xFF2E7EC4, 0xFF7DB8E4, 0xFFD9ECF3, 0.0)),
       (dhuhr, (0xFF1F6FBF, 0xFF69AEE6, 0xFFCBE7F5, 0.0)),
       (asr, (0xFF2F78B8, 0xFF8FBDDB, 0xFFF6E2B8, 0.0)),
       (math.max(maghrib - 43, _mix(asr, maghrib, 0.5)),
-          (0xFF3A5F9A, 0xFFD79A72, 0xFFFFCE86, 0.0)),
-      (maghrib, (0xFF2A3A73, 0xFFC9605A, 0xFFFFAA5E, 0.1)),
-      (_mix(maghrib, isha, 0.52), (0xFF141F4A, 0xFF5A3F73, 0xFFC46A5C, 0.5)),
+          (0xFF3A5F9A, 0xFFEB9A60, 0xFFFFC666, 0.0)),
+      (maghrib, (0xFF2C3A74, 0xFFE4643F, 0xFFFFA23E, 0.1)),
+      (_mix(maghrib, isha, 0.52), (0xFF141F4A, 0xFF84446A, 0xFFE27044, 0.5)),
       (isha + 16, (0xFF070F28, 0xFF14264C, 0xFF33426E, 1.0)),
       (isha + 90, nightKey),
       (4320, nightKey),
@@ -114,7 +118,12 @@ class SkyFrame {
     final night = _mix(a.$4, b.$4, k);
 
     final grey = Color.lerp(const Color(0xFF8FA3B2), const Color(0xFF101A2C), night)!;
-    final cover = switch (weather) {
+    double near(double t) => (minute - t).abs();
+    final golden = math.max(0.0, 1 - math.min(near(maghrib - 23), near(sunrise + 13)) / 90);
+
+    // A low sun shines under the clouds and colors them, so they grey the
+    // sky less then; heavy rain hides most of it.
+    final cover = (1 - golden * (weather == SkyWeather.rain ? 0.35 : 0.7)) * switch (weather) {
       SkyWeather.clear => 0.0,
       SkyWeather.partly => 0.06,
       SkyWeather.cloudy => 0.34,
@@ -129,14 +138,13 @@ class SkyFrame {
     // Before dawn the moon still finishes the arc of the evening before.
     final since = minute >= maghrib ? minute - maghrib : minute + 1440 - maghrib;
     final moon = since / (1440 - maghrib + sunrise);
-    double near(double t) => (minute - t).abs();
 
     return SkyFrame(
       top: c(a.$1, b.$1),
       middle: c(a.$2, b.$2),
       bottom: c(a.$3, b.$3),
       night: night,
-      golden: math.max(0, 1 - math.min(near(maghrib - 23), near(sunrise + 13)) / 90),
+      golden: golden,
       sun: sun >= 0 && sun <= 1 ? sun : null,
       moon: moon >= 0 && moon <= 1 ? moon : null,
     );
